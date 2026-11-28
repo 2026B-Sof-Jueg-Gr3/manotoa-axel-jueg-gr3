@@ -1,3 +1,5 @@
+> DOCUMENTO HISTÓRICO: corresponde a la versión anterior de Neón Breaker. Para el juego actual consulta README.md y docs/PREPRODUCCION.md.
+
 # Análisis del material y decisiones de diseño
 
 ## 1. «Taller Práctico: Despliegue con Phaser 3» (10 diapositivas)

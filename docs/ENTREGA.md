@@ -1,3 +1,5 @@
+> DOCUMENTO HISTÓRICO: corresponde a la versión anterior de Neón Breaker. Para el juego actual consulta README.md y docs/PREPRODUCCION.md.
+
 # Entrega en Microsoft Teams
 
 ## Checklist antes de publicar

@@ -15,7 +15,7 @@ function formatearTiempo(segundos) {
   return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }
 
-const CLAVE_RECORD = 'neonbreaker:record';
+const CLAVE_RECORD = 'lumen:faro:record:v2';
 
 function leerRecord() {
   try {

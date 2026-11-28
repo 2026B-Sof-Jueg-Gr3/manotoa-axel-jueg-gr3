@@ -1,245 +1,127 @@
-# Pre-Producción y CI/CD en Videojuegos — Análisis del Taller
+# Taller: El Alma, el Escaparate y la Fábrica Automática
 
-**Autor:** Axel Manotoa · **Curso:** ISWD823 · **Fecha:** 2026-11-11
+**Proyecto:** Lumen: Operación Faro · Evolución de Neón Breaker  
+**Autor:** Axel Manotoa · ISWD823  
+**Versión:** rediseño del 28 de noviembre de 2026
 
----
+## Misión 1. El alma del juego
 
-## Resumen del taller
+### Hook / Logline
 
-El taller pide cuatro misiones (narrativa, legal, landing page, plataforma indie) y una misión
-legendaria opcional (CI/CD con GitHub Actions). El objetivo es **darle identidad al juego que ya
-tenemos** (Neón Breaker), justificar su concepto, montar una página web inmersiva y, para los más
-atrevidos, automatizar el despliegue.
+Cuando una tormenta deja a Puerto Alba sin energía, un pequeño robot reparador y su chispa
+compañera deben reconstruir las rutas de luz para encender el faro y guiar a casa a los barcos perdidos.
 
----
+### Personajes, conflicto y objetivo
 
-## Misión 1: El Alma del Juego (FASE 1 — Ingeniería del Propósito)
+- **Lumen:** protagonista controlable. Robot reparador con reflector, rostro y antena, visible
+  bajo la paleta durante la partida. Quiere demostrar que su tamaño no limita lo que puede reparar.
+- **Chispa:** compañera y esfera de energía. Tiene rostro, voz escrita y humor. Su movimiento
+  conecta la acción del jugador con la reparación de la ciudad.
+- **Mara:** operadora humana con retrato de radio. Presenta necesidades concretas, orienta y
+  comunica las consecuencias de cada logro.
+- **Fuerza opositora:** una tormenta que rompió la red y dejó cristales aislantes. No hay villano
+  abstracto que cambie de identidad al final; el conflicto es restaurar servicios en una emergencia.
+- **Objetivo final:** encender el faro para dar una referencia a los barcos que regresan.
 
-La diapositiva 3 del material exige cuatro cosas. Las cuatro están **dentro del juego**, no solo en
-la landing page:
+### Lore / Reglas del universo
 
-| Exigencia | Implementación real |
-|---|---|
-| **Logline** — premisa de impacto | `HISTORIA.logline` (`js/historia.js`). Se muestra en la landing y estructura el arco completo. |
-| **Lore** — reglas del universo lúdico | 3 Leyes de la Luz, entregadas como **Ecos de Memoria** ocultos, uno por sector. |
-| **Resonancia** — mecánica que justifica el aprendizaje | El rebote con ángulo *es* la lección de reflexión; aprender = recordar = encender la ciudad. |
-| **Identidad** — fusión de historia lúdica | Romper un bloque borra un nombre. La historia y la mecánica son el mismo acto. |
+1. Chispa transporta energía y deshace los cristales que dejó la tormenta.
+2. Los receptores están bloqueados hasta despejar una cuota explícita de cristales.
+3. El reflector de Lumen dirige la esfera: centro recto y bordes en diagonal, según una regla arcade.
+4. El receptor aislado del puerto solo acepta energía tras un contacto con una pared lateral.
+5. Las reparaciones encienden edificios y se conservan entre reintentos de la sesión.
 
-### Logline
+La electricidad transportada por una esfera y los receptores son convenciones de ficción.
+No se afirman como un modelo físico del transporte eléctrico.
 
-> **LUMEN**, el último fotón de una ciudad que olvidó su color, rompe los bloques del Apagón para
-> devolverle la luz — sin saber que cada bloque es un recuerdo suyo, y que el último que quede en pie
-> decidirá si la ciudad vuelve a brillar **o vuelve a recordar**.
+### Resonancia ludonarrativa / Mecánica que justifica el aprendizaje
 
-### Lore: las tres Leyes de la Luz
+**Público educativo previsto:** escolares que empiezan a explorar ángulos y componentes de
+movimiento, aproximadamente 9–13 años. La adecuación y dificultad deben contrastarse con
+pruebas de usuarios; esta versión no incluye un estudio de eficacia educativa.
 
-| Ley | Enunciado | Dónde se aprende |
-|---|---|---|
-| I | Toda luz que golpea, vuelve | Eco del Sector 1 + aviso al golpear en el borde de la paleta |
-| II | Romper libera color, pero borra el recuerdo | Eco del Sector 2 + el Interludio |
-| III | La última luz no se rompe: se refleja | Eco del Sector 3 + la cámara final |
+**Resultado esperado:** anticipar la dirección de un lanzamiento, ajustar posición y ángulo
+para alcanzar un objetivo, y explicar cómo una pared lateral cambia la dirección horizontal.
 
-No aparecen en un manual: se **descubren jugando**, como objetos `◈` que la bola debe tocar. Cada
-Eco suma MEMORIA, puntos y energía de resonancia. Encontrar los tres adelanta la pista del final.
+| Situación de la historia | Acción | Concepto practicado | Evidencia en el juego |
+|---|---|---|---|
+| Hospital sin energía | Abrir ruta y alcanzar receptor central | Dirección y posición | Receptor cargado; hospital iluminado |
+| Invernadero sin riego | Ajustar trayectoria hacia un lado | Ángulo desde la vertical | Receptor lateral cargado |
+| Puerto aislado | Rebotar antes del receptor | Cambio de signo de vx | El acceso directo se rechaza; el de pared funciona |
+| Barcos sin señal | Resolver tres rutas consecutivas | Transferencia de las tres estrategias | Faro encendido y bitácora final |
 
-### Resonancia: ¿por qué esta mecánica justifica el aprendizaje?
+La guía de puntos y el lanzamiento comparten `vectorDeLanzamiento()`; se dibuja hasta el primer
+cristal o receptor. El jugador puede observar una hipótesis y comprobarla en movimiento.
+R recupera a Chispa sin gasto; fallar no borra las reparaciones anteriores. No hay cuestionarios
+separados de la aventura. El final se consigue resolviendo rutas, no pulsando una tecla secreta.
 
-El proyecto exige un componente educativo, y el taller pregunta *«¿cómo hacemos que aprender sea
-divertido y no un castigo?»*. La respuesta está en la física del juego:
+**Precisión conceptual:** el reflector usa una regla arcade de ángulo por posición de impacto.
+No se llama ley de incidencia/reflexión. Las paredes laterales ideales invierten vx y conservan vy.
+La velocidad se mantiene constante dentro de cada misión; el ángulo cambia dirección, no rapidez.
 
-- El **ángulo de salida depende del punto de impacto** en la paleta (`golpePaleta()`): eso es
-  literalmente *incidencia = reflexión*. El jugador lo descubre probando, no leyendo una fórmula.
-- El **Pulso de Resonancia** (`E` / clic derecho) curva la trayectoria sin romper nada: enseña
-  vector y módulo de velocidad conservando la intuición.
-- Los **consejos de física son diegéticos**: los susurra el mundo cuando haces algo notable, no un
-  panel de "respuesta incorrecta". No hay exámenes, ni preguntas, ni penalización por no saber.
-- **Aprender enciende la ciudad**: cada ley descubierta incrementa `MEMORIA`, ilumina gemas y
-  recarga la resonancia. El conocimiento es un recurso del juego, no una obligación.
+### Identidad
 
-El código además es material de estudio: 6 escenas con una responsabilidad cada una, comentado
-en español, sin bundler, legible de arriba a abajo.
+El robot, su reflector, su compañera energética y los receptores comparten un mismo verbo:
+**reparar mediante rutas**. El progreso produce consecuencias visibles y mensajes de personas
+que reciben un beneficio. La ciudad nocturna, el turquesa del robot, el dorado de Chispa y la radio
+unen menú, partida, interludios, final y landing. Las cuatro misiones sustituyen la antigua
+historia de recuerdos destruidos y su desenlace secreto.
 
-### Identidad, giro y secreto
+## Misión 2. Legal y ético
 
-Durante tres sectores el juego te entrena para **no dejar caer la bola**. Tras limpiar el tercero
-aparece el **Interludio**, una escena propia que revela que los bloques eran los recuerdos de la
-ciudad y que el Apagón era la sombra del propio LUMEN.
+**Clasificación creativa propuesta:** E / Everyone. “Apto para exploradores de todas las edades:
+los únicos que reciben golpes son cristales inanimados”. Es una propuesta académica; no hay
+clasificación oficial ESRB ni PEGI. No se presenta E como una equivalencia certificada de PEGI 3.
 
-Después llega **EL NÚCLEO**: un único bloque dorado y una orden engañosa,
-*«ROMPE EL ÚLTIMO FOTÓN»*. Hay dos salidas:
+**Intensidad visual:** partículas breves, sin shake de cámara ni destellos de pantalla completa.
+El sonido se puede silenciar. La clasificación orienta sobre contenido; no demuestra accesibilidad
+universal ni sustituye una evaluación formal.
 
-- **Romperlo** → final hueco: la ciudad brilla, pero nadie recuerda por qué. No pierdes el esfuerzo:
-  puedes volver al Núcleo con `R` conservando puntos y estadísticas.
-- **No romperlo** → final verdadero. Dos formas de lograrlo: **dejar caer la bola** (lo que todo el
-  juego te castigó por hacer se convierte en la solución) o **mantener `R`** (el truco secreto que
-  insinúa el glifo `◈ R`). Si escuchaste las tres leyes, la pista aparece de inmediato; si no, el
-  juego te la susurra a los 11 segundos.
+**Muro de honor:** está en la landing. Recursos propios y código bajo MIT, con asistencia de IA.
+El motor Phaser mantiene su licencia MIT y autoría original; el paquete lleva `PHASER-LICENSE.txt`.
+Las fuentes son del sistema y no se redistribuyen. No se atribuye CC0 automáticamente por usar
+Graphics o Web Audio: la licencia del proyecto es MIT, declarada en `LICENSE`.
 
-### El orgullo de terminar
+**Privacidad:** únicamente `lumen:faro:record:v2` y `lumen:faro:v2` en localStorage. Sin backend,
+registro, formularios, anuncios o analítica en el código. El alojamiento y CDN reciben peticiones
+de red; no se promete que ningún dato técnico salga del equipo. Si el almacenamiento falla,
+se puede jugar y la escritura se omite.
 
-El final verdadero recompone la ciudad como constelación, entrega el **Sello del Último Fotón**,
-el rango **Guardián del Último Fotón**, un panel con 5 estadísticas y un **Código de Luz**
-compartible derivado de la partida. El sello se guarda en `localStorage` y el menú lo muestra en
-las siguientes sesiones: el esfuerzo deja huella.
+Referencias: [ESRB](https://www.esrb.org/ratings-guide/) y
+[licencia de Phaser 3.90](https://github.com/phaserjs/phaser/blob/v3.90.0/LICENSE.md).
 
----
+## Misión 3. Escaparate digital
 
-## Misión 2: Las Reglas del Mundo Real (FASE 2 — Estructura de Cumplimiento)
+`index.html` en la raíz: ilustración original de Puerto Alba, premisa, personajes, cuatro misiones,
+explicación de aprendizaje, reglas, créditos y privacidad. Botones JUGAR hacia `juego/index.html`.
+Diseño adaptable a escritorio y móvil. Sin formulario ni promesa de publicación automática activa.
+Pages puede seguir sirviendo `main` / raíz una vez que se suban estos cambios.
 
-| Exigencia del material | Respuesta del proyecto |
-|---|---|
-| **Clasificación de audiencia (ESRB)** | E / PEGI 3 |
-| **Justificación: intensidad visual** | Destellos, partículas y *shake* de cámara de 60–320 ms; estímulos abstractos, sin daño a seres |
-| **Tono** | Adaptación creativa: «violencia mínima contra bloques inanimados que no sienten dolor (lo dice su licencia de software)» |
-| **Auditoría de licencias libres** | Muro de Honor en la landing |
-| **Atribución de arte externo** | No hay arte externo: todo es procedural CC0; se acredita Phaser (MIT) y la fuente del SO |
-| **Privacidad: manejo de datos locales** | Ver apartado siguiente |
+## Misión 4. Hogar indie
 
-### Clasificación Creativa
+Plataforma elegida: **Itch.io**. Ajusta al juego HTML5 y permite un canal web actualizado mediante
+Butler. Game Jolt y Newgrounds son alternativas de comunidad; para esta entrega se mantiene Itch.io
+por la integración ya preparada y la cuenta existente `axel112004`, confirmada por el autor.
 
-**Clasificación E (Everyone) — Apto para cualquier humano con pulso.**
+Pendiente de verificación externa: página accesible, nombre del estudio, presentación y upload.
+El enlace anterior devolvió 404. Tener una cuenta no prueba que el juego esté publicado.
 
-El juego contiene "violencia mínima dirigida exclusivamente a bloques de energía inanimados" que se
-desintegran en partículas de colores. No hay sangre, no hay personajes, no hay diálogo. Los bloques
-no sienten dolor (lo dice su licencia de software).
+## Misión legendaria. Fábrica automática
 
-Equivalente formal: **ESRB E** / **PEGI 3**.
+`deploy-itchio.yml` separa empaquetado y publicación. Primero valida JavaScript y geometría,
+genera un juego con Phaser y licencias incluidos y conserva un artifact. El job de publicación
+usa Butler con Secrets por variables de entorno. Si faltan secretos, falla con un mensaje explícito;
+no presenta un salto del despliegue como si se hubiera publicado.
 
-### Privacidad · Manejo de datos locales
+El YAML por sí solo no demuestra la misión legendaria. Se necesita una ejecución remota correcta,
+con el paso de Butler completado y el juego accesible en Itch.io. La duración depende de la cola,
+la red y la plataforma; no se garantiza una publicación exacta en dos minutos.
 
-No hay servidor, cuentas, analytics ni cookies de terceros. Todo se guarda en el `localStorage` del
-propio navegador: récord (`neonbreaker:record`) y sello (`neonbreaker:sello`). En modo incógnito
-el juego funciona igual; simplemente no persiste. Ningún dato sale del equipo del jugador.
+## Evidencias de entrega
 
-### Muro de Honor
+1. URL de Pages mostrando la nueva landing y el botón al juego.
+2. URL de la página indie accesible al profesor sin sesión.
+3. YAML y enlace a una ejecución con publicación exitosa, si se entrega el opcional.
+4. Capturas de menú, misión y final; no confundir pruebas locales con evidencias remotas.
 
-| Recurso | Origen | Licencia |
-|---|---|---|
-| Texturas (ladrillos, bola, paleta, power-ups, Eco, Fotón) | Phaser Graphics | CC0 |
-| Fondo estrellado y halo radial | Canvas API + tileSprite | CC0 |
-| Efectos de sonido | Web Audio API (osciladores) | CC0 |
-| Motor de juego (Phaser 3.90) | photonstorm.github.io | MIT |
-| Fuente del sistema | Segoe UI / system-ui | Uso legítimo del SO |
-
-Todo el código del proyecto está bajo licencia **MIT**.
-
----
-
-## Misión 3: El Escaparate Digital (Landing Page)
-
-Se creó un `index.html` en la raíz del repositorio que funciona como **menú de inicio** antes del
-juego. No es un trámite: es una terminal neón con:
-
-- Campo de estrellas animado con CSS
-- Scanlines sutiles tipo monitor CRT
-- Fila de ladrillos que pulsan con glow
-- Título con text-shadow neón
-- Logline en cuerpo central
-- Sección de características principales
-- Sección legal (clasificación + muro de honor)
-- Botón gigante **JUGAR** que lleva a `juego/index.html` (el canvas de Phaser)
-- Footer con enlaces a GitHub, Pages e Itch.io
-
-El juego de Phaser se movió a `juego/index.html` (subcarpeta) para que la landing page sea la raíz
-y el juego sea el destino del botón.
-
----
-
-## Misión 4: Eligiendo su Hogar Indie
-
-### Plataforma elegida: Itch.io
-
-**¿Por qué?**
-
-1. **HTML5 nativo:** Itch.io soporta juegos web jugables directamente en el navegador, sin
-   descarga. Perfecto para un proyecto Phaser 3 sin build.
-2. **Gratuita:** Crear cuenta y subir juegos es gratis (Itch.io toma un porcentaje opcional solo si
-   vendes).
-3. **Comunidad indie activa:** Es la plataforma de referencia para game jams y proyectos
-   estudiantiles.
-4. **CI/CD oficial:** Butler (la CLI de Itch.io) se puede ejecutar directamente en GitHub Actions.
-   Se usa `broth.itch.zone` para descargar Butler (la acción comunitaria
-   `josephbmanley/butler-publish-itchio-action` está rota porque apunta al dominio antiguo
-   `broth.itch.ovh`).
-
-### Configuración
-
-- **Usuario:** `axel112004`
-- **Juego:** `neon-breaker`
-- **Canal:** `web` (HTML5 jugable en navegador)
-- **URL:** https://axel112004.itch.io/neon-breaker
-
----
-
-## Misión Legendaria: CI/CD con GitHub Actions
-
-### Archivo: `.github/workflows/deploy-itchio.yml`
-
-El workflow se activa en cada **push a `main`** y hace lo siguiente:
-
-1. **Checkout** del repositorio con `actions/checkout@v4`.
-2. **Verifica los Secrets.** Si faltan, el job acaba en verde con un `::warning::` y omite el
-   despliegue: así un push no genera correos de error mientras se configura la cuenta.
-3. **Empaqueta para el embed.** El `index.html` de `dist/` es el **juego** (copiado de
-   `juego/index.html`, con las rutas `../` reescritas), no la landing page: la landing hace scroll
-   y se cortaría dentro del iframe de itch.io. Además se descarga `phaser.min.js` al paquete,
-   así el juego funciona **sin peticiones externas** dentro del iframe.
-4. **Instala Butler** desde `broth.itch.zone` (v15.x) y ejecuta
-   `butler push dist usuario/juego:web --userversion <sha>`, con `BUTLER_API_KEY` como variable
-   de entorno. Los Secrets se pasan por `env`, no interpolados en el `run`.
-5. **Recuerda** que el canal `web` debe marcarse a mano como *HTML5 / Playable in browser* en itch.io,
-   y que el embed debe configurarse a **800 × 600**, la medida real del lienzo de Phaser.
-
-> **Por qué no se usa la acción del marketplace:** `josephbmanley/butler-publish-itchio-action@v1.0.3`
-> construye un Docker que descarga Butler desde `broth.itch.ovh`, un dominio que ya no resuelve
-> (`curl: (6) Could not resolve host`). Instalar Butler directamente evita esa dependencia rota.
-
-### Secrets necesarios (configurar una sola vez en GitHub)
-
-| Secret | Valor |
-|---|---|
-| `ITCHIO_API_KEY` | API key generada en itch.io/profile/api-keys |
-| `ITCHIO_USERNAME` | `axel112004` |
-| `ITCHIO_GAME` | `neon-breaker` |
-
-### Cómo funciona en la práctica
-
-1. Corriges un bug en el código.
-2. `git push origin main`
-3. GitHub Actions se activa automáticamente.
-4. En ~2 minutos, el juego actualizado está publicado en Itch.io.
-5. Magia negra de software.
-
----
-
-## Estructura del proyecto (actualizada)
-
-```
-manotoa-axel-jueg-gr3/
-├── index.html              # Landing page inmersiva (Misión 3)
-├── juego/
-│   └── index.html          # Canvas de Phaser (el juego)
-├── game.js                 # Configuración del juego
-├── js/
-│   ├── util.js                # Récord, formato de tiempo, sonido WebAudio
-│   ├── historia.js            # Logline, Lore, Leyes, giros, finales y Sello
-│   ├── niveles.js
-│   ├── texturas.js
-│   └── escenas/
-│       ├── BootScene.js
-│       ├── PreloaderScene.js
-│       ├── MenuScene.js
-│       ├── JuegoScene.js      # Ecos, Resonancia, sectores y EL NÚCLEO
-│       ├── InterludioScene.js # El giro narrativo
-│       └── FinScene.js
-├── .github/
-│   └── workflows/
-│       └── deploy-itchio.yml   # CI/CD (Misión Legendaria)
-├── docs/
-│   ├── ANALISIS.md
-│   ├── ENTREGA.md
-│   ├── ENTREGA-TALLER2.md      # Mensaje de Teams para este taller
-│   ├── PREPRODUCCION.md        # Este archivo
-│   └── capturas/
-└── README.md
-```
+El mensaje de Teams es un borrador en `ENTREGA-TALLER2.md`; no se ha enviado.

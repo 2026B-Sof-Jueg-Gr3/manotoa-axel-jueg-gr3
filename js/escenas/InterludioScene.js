@@ -1,93 +1,28 @@
-/* =========================================================
-   InterludioScene — EL GIRO
-   ---------------------------------------------------------
-   Después de limpiar tres sectores, el juego se detiene y le
-   dice al jugador qué era en realidad lo que estaba rompiendo.
-   Es una escena propia (no un cartel) para que el cambio de
-   tono se sienta como un cambio de acto.
-   ========================================================= */
+// Una transmisión breve presenta el problema y las consecuencias de repararlo.
 class InterludioScene extends Phaser.Scene {
-  constructor() {
-    super('Interludio');
-  }
-
-  init(data) {
-    this.datos = data || {};
-  }
-
+  constructor() { super('Interludio'); }
+  init(data={}) { this.datos=data; }
   create() {
-    const { width, height } = this.scale;
-    this.cameras.main.setBackgroundColor('#05070d');
-    this.add.tileSprite(0, 0, width, height, 'fondo').setOrigin(0, 0);
-
-    // LUMEN y su sombra: la revelación en una sola imagen
-    const lumen = this.add.circle(width / 2, 116, 22, 0xffffff, 0.95);
-    const halo = this.add.circle(width / 2, 116, 54, 0x38bdf8, 0.12);
-    this.tweens.add({ targets: halo, scale: 1.25, alpha: 0.25, duration: 1800, yoyo: true, repeat: -1 });
-    this.add.circle(width / 2 + 34, 128, 22, 0x000000, 0.85);
-    this.add.text(width / 2, 168, 'LUMEN  /  EL APAGÓN', {
-      fontFamily: FUENTE, fontSize: '11px', color: '#475569'
-    }).setOrigin(0.5);
-
-    const titulo = this.add.text(width / 2, 214, HISTORIA.interludio.titulo, {
-      fontFamily: FUENTE, fontSize: '25px', color: '#f8fafc'
-    }).setOrigin(0.5).setFontStyle('bold');
-    titulo.setPadding(20, 10, 20, 10);
-    titulo.setShadow(0, 0, '#ffd93d', 14, false, true);
-
-    // Las líneas aparecen una a una, como recuerdos que vuelven
-    this.yLinea = 262;
-    this.lineaActual = 0;
-    this.time.addEvent({
-      delay: 780,
-      repeat: HISTORIA.interludio.lineas.length - 1,
-      callback: () => this.mostrarLinea()
-    });
-
-    const total = HISTORIA.interludio.lineas.length * 780;
-    this.time.delayedCall(total + 500, () => {
-      const remate = this.add.text(width / 2, height - 148, HISTORIA.interludio.remate, {
-        fontFamily: FUENTE, fontSize: '20px', color: '#ffd93d'
-      }).setOrigin(0.5).setFontStyle('bold');
-      remate.setPadding(18, 10, 18, 10);
-      remate.setShadow(0, 0, '#ffd93d', 12, false, true);
-
-      this.add.text(width / 2, height - 116, HISTORIA.interludio.pie, {
-        fontFamily: FUENTE, fontSize: '13px', color: '#94a3b8'
-      }).setOrigin(0.5);
-
-      const cta = this.add.text(width / 2, height - 64, 'ESPACIO  ·  ENTRAR AL NÚCLEO', {
-        fontFamily: FUENTE, fontSize: '16px', color: '#4ade80'
-      }).setOrigin(0.5).setFontStyle('bold');
-      this.tweens.add({ targets: cta, alpha: 0.35, duration: 900, yoyo: true, repeat: -1 });
-      this.listo = true;
-    });
-
-    const continuar = () => {
-      if (!this.listo) return;
-      Sonido.tono(880, 0.09, 'square', 0.05);
-      this.scene.start('Juego', {
-        ...this.datos,
-        nucleo: true,
-        nivel: NIVELES.length - 1,
-        gemasEncendidas: 3
-      });
-    };
-    this.input.keyboard.once('keydown-SPACE', continuar);
-    this.input.keyboard.once('keydown-ENTER', continuar);
-    this.input.once('pointerdown', continuar);
-  }
-
-  mostrarLinea() {
-    const { width } = this.scale;
-    const texto = HISTORIA.interludio.lineas[this.lineaActual];
-    const t = this.add.text(width / 2, this.yLinea, texto, {
-      fontFamily: FUENTE, fontSize: '14px', color: '#94a3b8',
-      align: 'center', wordWrap: { width: 660 }
-    }).setOrigin(0.5, 0).setAlpha(0);
-    this.tweens.add({ targets: t, alpha: 1, duration: 420 });
-    this.yLinea += 27;
-    this.lineaActual++;
-    Sonido.tono(300 + this.lineaActual * 24, 0.06, 'sine', 0.025);
+    const prologo=this.datos.prologo;
+    const n=this.datos.nivel || 0;
+    const siguiente=prologo?0:n+1;
+    this.add.tileSprite(0,0,800,600,'fondo').setOrigin(0);
+    ciudad(this,prologo?0:siguiente,540);
+    personaje(this,'mara',114,185,2.1);
+    texto(this,226,66,prologo?'TRANSMISIÓN / PUERTO ALBA':'REPARACIÓN CONFIRMADA',12,'#52e0d0');
+    texto(this,226,104,prologo?'¿Lumen? ¿Me recibes?':NIVELES[n].lugar+' vuelve a vivir.',29,'#f1f7f6',520).setFontStyle('bold');
+    texto(this,226,185,prologo
+      ?'La tormenta rompió la red de energía. El hospital está a oscuras, las bombas de riego se detuvieron y los barcos no encuentran la costa.'
+      :NIVELES[n].cierre,18,'#c0d7df',510);
+    texto(this,226,304,prologo
+      ?'Tú tienes el reflector. Chispa tiene la energía. Yo te guiaré por radio. Primero, el hospital.'
+      :NIVELES[n].aprendizaje,16,'#ffdd83',510);
+    texto(this,226,393,'SIGUIENTE / '+NIVELES[siguiente].nombre,12,'#52e0d0');
+    texto(this,226,418,NIVELES[siguiente].objetivo,16,'#dbe9eb',500);
+    const ir=()=>this.scene.start('Juego',{...this.datos,nivel:siguiente});
+    boton(this,400,520,prologo?'VAMOS, CHISPA':'CONTINUAR',ir,300);
+    texto(this,400,558,'ESPACIO / ENTER',11,'#b0c9d4').setOrigin(0.5);
+    this.input.keyboard.once('keydown-SPACE',ir);
+    this.input.keyboard.once('keydown-ENTER',ir);
   }
 }
