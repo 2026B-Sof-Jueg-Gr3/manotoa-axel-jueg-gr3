@@ -71,12 +71,12 @@ Ver `docs/VALIDACION.md` para el alcance y sus límites.
 
 ## Publicación y entrega
 
-El código actual es una revisión local. Los enlaces públicos deben comprobarse **después** de subirla:
+Versión publicada y comprobada:
 
 - Pages: https://2026b-sof-jueg-gr3.github.io/manotoa-axel-jueg-gr3/
-- Cuenta de Itch.io confirmada por el autor: `axel112004`.
-- El enlace anterior `https://axel112004.itch.io/neon-breaker` devolvió 404 en la revisión inicial.
-  No se considera publicación verificada.
+- Itch.io: https://axel112004.itch.io/neon-breaker
+- Publicación manual del paquete HTML5, portada, capturas y descripción. Menú comprobado en el embed.
+- CI/CD: empaquetado remoto correcto; despliegue automático pendiente de configurar los Secrets.
 
 Consulta `docs/PREPRODUCCION.md` para la justificación del taller y `docs/ENTREGA-TALLER2.md`
 para la configuración de Itch.io, GitHub Actions y el mensaje de Teams.

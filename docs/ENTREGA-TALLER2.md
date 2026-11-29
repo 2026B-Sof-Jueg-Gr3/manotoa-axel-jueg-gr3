@@ -2,9 +2,10 @@
 
 ## Estado
 
-Juego, landing, documentación y paquete HTML5 preparados localmente.
-La cuenta de Itch.io `axel112004` fue confirmada por el autor.
-La publicación de esta revisión y el despliegue remoto aún deben verificarse.
+Landing y juego publicados. Itch.io público, HTTP 200 sin sesión y menú comprobado en el embed.
+URL: https://axel112004.itch.io/neon-breaker
+Publicación manual del paquete HTML5 con portada, dos capturas y descripción.
+CI/CD: package correcto; deploy pendiente de los Secrets. No se declara automatización completa.
 
 ## Itch.io
 
@@ -59,7 +60,7 @@ Una tormenta dejó a Puerto Alba sin energía. Lumen, Chispa y Mara deben recons
 para recuperar servicios y encender el faro que guía a los barcos a casa.
 
 Landing: https://2026b-sof-jueg-gr3.github.io/manotoa-axel-jueg-gr3/
-Plataforma indie: [PEGAR EL ENLACE PÚBLICO VERIFICADO]
+Plataforma indie: https://axel112004.itch.io/neon-breaker
 
 El aprendizaje se integra en las misiones: dirección, ángulos y rebotes. La última misión requiere
 combinar las tres estrategias. Incluye personajes visibles, consecuencias de cada reparación,
