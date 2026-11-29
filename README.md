@@ -2,6 +2,8 @@
 
 Una aventura de Neón Breaker, creada por **Axel Manotoa · ISWD823** con Phaser 3.90.
 
+**Examen — Game Design Document oficial:** [leer el GDD](docs/GDD-LUMEN.md).
+
 Una tormenta apagó Puerto Alba. Controlas a **Lumen**, un robot reparador que dirige a
 **Chispa**, una esfera de energía. **Mara**, operadora del faro, te acompaña por radio.
 Repara el hospital, el invernadero y el puerto; después enciende el faro para guiar a los barcos.
