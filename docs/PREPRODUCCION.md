@@ -125,3 +125,11 @@ la red y la plataforma; no se garantiza una publicación exacta en dos minutos.
 4. Capturas de menú, misión y final; no confundir pruebas locales con evidencias remotas.
 
 El mensaje de Teams es un borrador en `ENTREGA-TALLER2.md`; no se ha enviado.
+
+
+## Cierre de publicación y automatización
+
+Cuenta y página públicas verificadas. Se configuraron los tres Secrets en GitHub y Butler publicó el canal web.
+Ejecución exitosa: https://github.com/2026B-Sof-Jueg-Gr3/manotoa-axel-jueg-gr3/actions/runs/46208476670
+El canal web quedó como HTML5 jugable y su menú se comprobó en el iframe público. Las referencias a pendientes
+en el análisis anterior corresponden al estado previo a esta verificación. No se guardaron claves en el código.

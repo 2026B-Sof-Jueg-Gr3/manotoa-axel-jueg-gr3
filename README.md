@@ -76,7 +76,9 @@ Versión publicada y comprobada:
 - Pages: https://2026b-sof-jueg-gr3.github.io/manotoa-axel-jueg-gr3/
 - Itch.io: https://axel112004.itch.io/neon-breaker
 - Publicación manual del paquete HTML5, portada, capturas y descripción. Menú comprobado en el embed.
-- CI/CD: empaquetado remoto correcto; despliegue automático pendiente de configurar los Secrets.
+- CI/CD activo: validación, empaquetado y publicación con Butler comprobados.
+- Evidencia de ejecución exitosa: https://github.com/2026B-Sof-Jueg-Gr3/manotoa-axel-jueg-gr3/actions/runs/46208476670
+- El embed usa el canal automático web; la copia manual inicial quedó oculta.
 
 Consulta `docs/PREPRODUCCION.md` para la justificación del taller y `docs/ENTREGA-TALLER2.md`
 para la configuración de Itch.io, GitHub Actions y el mensaje de Teams.

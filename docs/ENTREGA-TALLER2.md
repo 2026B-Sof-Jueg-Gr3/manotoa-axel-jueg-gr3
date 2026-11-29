@@ -5,7 +5,9 @@
 Landing y juego publicados. Itch.io público, HTTP 200 sin sesión y menú comprobado en el embed.
 URL: https://axel112004.itch.io/neon-breaker
 Publicación manual del paquete HTML5 con portada, dos capturas y descripción.
-CI/CD: package correcto; deploy pendiente de los Secrets. No se declara automatización completa.
+CI/CD completo: los tres Secrets están configurados y Butler publicó el canal web.
+Ejecución exitosa: https://github.com/2026B-Sof-Jueg-Gr3/manotoa-axel-jueg-gr3/actions/runs/46208476670
+Menú del canal automático comprobado en el embed público.
 
 ## Itch.io
 
@@ -66,6 +68,6 @@ El aprendizaje se integra en las misiones: dirección, ángulos y rebotes. La ú
 combinar las tres estrategias. Incluye personajes visibles, consecuencias de cada reparación,
 créditos, privacidad y clasificación creativa académica.
 
-Mención de honor CI/CD: añadir solo si hay una publicación exitosa comprobada.
+Mención de honor: CI/CD con GitHub Actions y Butler comprobado; cada push a main valida, empaqueta y publica el juego.
 YAML: https://github.com/2026B-Sof-Jueg-Gr3/manotoa-axel-jueg-gr3/blob/main/.github/workflows/deploy-itchio.yml
-Ejecución exitosa: [PEGAR EL ENLACE A LA EJECUCIÓN]
+Ejecución exitosa: https://github.com/2026B-Sof-Jueg-Gr3/manotoa-axel-jueg-gr3/actions/runs/46208476670
