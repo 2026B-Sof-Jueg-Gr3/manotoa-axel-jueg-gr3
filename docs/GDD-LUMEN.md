@@ -2,10 +2,10 @@
 
 ## LUMEN: Operación Faro
 
-**Subtítulo:** Del concepto a la biblia de producción de nuestro videojuego  
-**Versión del documento:** 1.0 · 28 de noviembre de 2026  
-**Responsable individual:** Axel Manotoa · diseño, programación, arte procedural, audio sintetizado, pruebas y publicación  
-**Estado del producto:** prototipo HTML5 jugable y publicado  
+**Subtítulo:** Del concepto a la biblia de producción de nuestro videojuego
+**Versión del documento:** 1.0 · 28 de noviembre de 2026
+**Responsable individual:** Axel Manotoa · diseño, programación, arte procedural, audio sintetizado, pruebas y publicación
+**Estado del producto:** prototipo HTML5 jugable y publicado
 **Enlaces:** [Jugar en GitHub Pages](https://2026b-sof-jueg-gr3.github.io/manotoa-axel-jueg-gr3/juego/) · [Itch.io](https://axel112004.itch.io/neon-breaker) · [Repositorio](https://github.com/2026B-Sof-Jueg-Gr3/manotoa-axel-jueg-gr3)
 
 ![Puerto Alba de noche, con el faro y la ciudad como motivos visuales del juego](../assets/puerto-alba.svg)
